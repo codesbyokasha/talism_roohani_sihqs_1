@@ -2,183 +2,162 @@
 <html lang="ur">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abjad Multi-Step Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Talism Roohani SIHQS 1</title>
     <style>
         :root {
-            --primary: #0f172a;
-            --accent: #2563eb;
-            --bg: #f8fafc;
+            --bg: #0b0f1a;
+            --card-bg: #161e2e;
+            --text-main: #f8fafc;
+            --accent-green: #10b981;
+            --accent-amber: #fbbf24;
+            --border: #2d3748;
+            --sub-text: #94a3b8;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', system-ui, sans-serif;
             background-color: var(--bg);
-            color: var(--primary);
+            color: var(--text-main);
+            margin: 0;
             display: flex;
             justify-content: center;
-            padding: 20px;
-            margin: 0;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 30px;
         }
 
-        .card {
-            background: white;
-            width: 100%;
-            max-width: 800px;
-            padding: 30px;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        .container {
+            width: 92%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        h1 {
-            text-align: center;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: var(--primary);
+        /* Block 1: Input Area */
+        .input-block {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
         }
 
         textarea {
             width: 100%;
-            height: 120px;
-            padding: 20px;
-            border: 2px solid #e2e8f0;
-            border-radius: 16px;
-            font-size: 26px;
+            height: 110px;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 18px;
+            font-size: 22px;
             direction: rtl;
             resize: none;
             box-sizing: border-box;
-            transition: all 0.2s;
-            font-family: 'Urdu Typesetting', 'Noori Nastaleeq', serif;
-            background: #fff;
-        }
-
-        textarea:focus {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            font-family: 'Urdu Typesetting', 'Noori Nastaleeq', serif;
         }
 
-        .steps-container {
-            margin-top: 25px;
-            display: grid;
-            gap: 15px;
-        }
-
-        .step-card {
-            padding: 15px;
-            border-radius: 12px;
-            background: #f1f5f9;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .step-label { font-size: 13px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-        .step-value { font-size: 20px; font-weight: 800; font-family: monospace; }
-
-        .final-result-box {
-            margin-top: 20px;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            border-radius: 16px;
-            text-align: center;
-        }
-
-        .output-container {
+        /* Block 2: Final Sequential Output */
+        .output-block {
+            background: linear-gradient(145deg, #161e2e, #0b0f1a);
+            padding: 35px 10px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 10px;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .extracted-letter {
-            font-size: 50px;
+        .letter {
+            font-size: 52px;
             font-weight: bold;
-            color: #fbbf24; /* Amber color for letters */
+            color: var(--accent-amber);
             font-family: 'Urdu Typesetting', serif;
+            min-width: 60px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
         }
 
-        #finalValueDisplay {
-            font-size: 45px;
+        .main-number {
+            font-size: 32px;
             font-weight: 900;
-            color: #10b981;
-            font-family: monospace;
+            color: var(--accent-green);
+            font-family: 'Courier New', monospace;
             letter-spacing: -1px;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
         }
 
-        #digitSumSmall {
-            font-size: 14px;
-            font-weight: 600;
-            color: #94a3b8;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            display: inline-block;
+        /* Block 3: Combined Info Block */
+        .info-block {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 10px 0;
         }
 
-        .error-box {
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+        }
+
+        .info-row:first-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: var(--sub-text);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: monospace;
+        }
+
+        .error-toast {
+            color: #ef4444;
+            font-size: 13px;
+            text-align: center;
             display: none;
-            background: #fef2f2;
-            border: 1px solid #ef4444;
-            color: #b91c1c;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 20px;
-            direction: rtl;
             font-weight: bold;
-        }
-
-        button {
-            width: 100%;
-            padding: 16px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 20px;
+            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h1>Abjad Multi-Step Tool</h1>
-    
-    <textarea id="input" oninput="process()" placeholder="تحریر یہاں لکھیں..."></textarea>
+<div class="container">
+    <div id="errorBox" class="error-toast">غیر معاون حروف کو ختم کریں</div>
 
-    <div id="errorBox" class="error-box"></div>
-
-    <div class="steps-container">
-        <div class="step-card">
-            <span class="step-label">1. مجموعہ (Base)</span>
-            <span id="baseSum" class="step-value">0</span>
-        </div>
-        <div class="step-card">
-            <span class="step-label">2. مجموعہ × 4</span>
-            <span id="step2Val" class="step-value">0</span>
-        </div>
+    <div class="input-block">
+        <textarea id="input" oninput="process()" placeholder="سطر اساس یہاں لکھیں..." autofocus></textarea>
     </div>
 
-    <div class="final-result-box">
-        <span class="step-label" style="color: #94a3b8; display: block; margin-bottom: 20px;">Final Output</span>
-        
-        <div class="output-container">
-            <span id="leftLetter" class="extracted-letter"></span>
-            
-            <span id="finalValueDisplay">0</span>
-            
-            <span id="rightLetter" class="extracted-letter"></span>
-        </div>
-
-        <div id="digitSumSmall">Digit Sum: 0</div>
+    <div class="output-block">
+        <span id="leftLetter" class="letter"></span>
+        <span id="finalValue" class="main-number">0</span>
+        <span id="rightLetter" class="letter"></span>
     </div>
-    
-    <button onclick="copyFinal()">Copy Result Number</button>
+
+    <div class="info-block">
+        <div class="info-row">
+            <span class="info-label">Abjad Adaad</span>
+            <span id="originalAdaad" class="info-value">0</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Digit Sum</span>
+            <span id="digitSumVal" class="info-value">0</span>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -198,88 +177,75 @@
         '\u064B':0,'\u064C':0,'\u064D':0,'\u064E':0,'\u064F':0,'\u0650':0,'\u0651':0,'\u0652':0,'\u0670':1
     };
 
-    // Arabic Extraction Map (Arabic Letters Only)
     const arabicExtract = {
-        1:'ا', 2:'ب', 3:'ج', 4:'د', 5:'ہ', 6:'و', 7:'ز', 8:'ح', 9:'ط',
-        10:'ی', 20:'ک', 30:'ل', 40:'م', 50:'ن', 60:'س', 70:'ع', 80:'ف', 90:'ص'
+        1:'ا', 2:'ب', 3:'ج', 4:'د', 5:'ہ', 6:'و', 7:'ز', 8:'ح', 9:'ط', 10:'ی',
+        20:'ک', 30:'ل', 40:'م', 50:'ن', 60:'س', 70:'ع', 80:'ف', 90:'ص', 100:'ق'
     };
-
-    let currentNum = "0";
 
     function process() {
         const text = document.getElementById('input').value;
-        const baseSumEl = document.getElementById('baseSum');
-        const step2El = document.getElementById('step2Val');
-        const finalDisplay = document.getElementById('finalValueDisplay');
-        const digitSumEl = document.getElementById('digitSumSmall');
-        const leftLetterEl = document.getElementById('leftLetter');
-        const rightLetterEl = document.getElementById('rightLetter');
+        const finalEl = document.getElementById('finalValue');
+        const leftEl = document.getElementById('leftLetter');
+        const rightEl = document.getElementById('rightLetter');
+        const originalAdaadEl = document.getElementById('originalAdaad');
+        const sumValEl = document.getElementById('digitSumVal');
         const errorEl = document.getElementById('errorBox');
 
         let baseSum = 0;
-        let errors = [];
+        let hasError = false;
 
         for (let char of text) {
             if (abjadMap.hasOwnProperty(char)) {
                 baseSum += abjadMap[char];
             } else {
-                errors.push(char);
+                hasError = true;
             }
         }
 
-        if (errors.length > 0) {
+        if (hasError) {
             errorEl.style.display = 'block';
-            errorEl.innerHTML = `غلطی: غیر معاون حروف: ${[...new Set(errors)].join(' ')}`;
-            resetDisplay();
+            return;
+        }
+
+        errorEl.style.display = 'none';
+        
+        if (baseSum === 0) {
+            leftEl.innerText = "";
+            finalEl.innerText = "0";
+            rightEl.innerText = "";
+            originalAdaadEl.innerText = "0";
+            sumValEl.innerText = "0";
+            return;
+        }
+
+        // Sequential calculation
+        const step2 = baseSum * 4;
+        const finalResult = step2 * 2358;
+        const finalStr = finalResult.toString();
+
+        // Digit Sum calculation
+        const digitSum = finalStr.split('').reduce((a, b) => a + parseInt(b), 0);
+
+        let left = "";
+        let right = "";
+
+        // Unbreakable Logic
+        if (digitSum <= 10 || (digitSum % 10 === 0 && digitSum <= 100)) {
+            right = arabicExtract[digitSum] || "";
+            left = "";
         } else {
-            errorEl.style.display = 'none';
-            
-            const step2Result = baseSum * 4;
-            const finalResult = step2Result * 2358;
-            currentNum = finalResult.toString();
-
-            // 1. Calculate Digit Sum
-            const sumOfDigits = currentNum.split('').reduce((acc, d) => acc + parseInt(d), 0);
-
-            // 2. Split Sum (Tens and Units)
-            const tensVal = Math.floor(sumOfDigits / 10) * 10;
-            const unitsVal = sumOfDigits % 10;
-
-            // 3. Map to Letters
-            let lTens = arabicExtract[tensVal] || "";
-            let lUnits = arabicExtract[unitsVal] || "";
-
-            // 4. Position logic: Smaller value on Right
-            // Tens (10-90) is always larger than Units (1-9)
-            if (lTens && lUnits) {
-                leftLetterEl.innerText = lTens;
-                rightLetterEl.innerText = lUnits;
-            } else {
-                leftLetterEl.innerText = lTens || lUnits;
-                rightLetterEl.innerText = "";
-            }
-
-            baseSumEl.innerText = baseSum;
-            step2El.innerText = step2Result;
-            finalDisplay.innerText = currentNum;
-            digitSumEl.innerText = "Digit Sum: " + sumOfDigits;
+            const tensVal = Math.floor(digitSum / 10) * 10;
+            const unitsVal = digitSum % 10;
+            left = arabicExtract[tensVal] || "";
+            right = arabicExtract[unitsVal] || "";
         }
-    }
 
-    function resetDisplay() {
-        document.getElementById('baseSum').innerText = "-";
-        document.getElementById('step2Val').innerText = "-";
-        document.getElementById('finalValueDisplay').innerText = "0";
-        document.getElementById('digitSumSmall').innerText = "Digit Sum: 0";
-        document.getElementById('leftLetter').innerText = "";
-        document.getElementById('rightLetter').innerText = "";
-    }
-
-    function copyFinal() {
-        if(currentNum !== "0") {
-            navigator.clipboard.writeText(currentNum);
-            alert("Number copied: " + currentNum);
-        }
+        // Update UI
+        leftEl.innerText = left;
+        finalEl.innerText = finalStr;
+        rightEl.innerText = right;
+        originalAdaadEl.innerText = baseSum;
+        sumValEl.innerText = digitSum;
     }
 </script>
 
